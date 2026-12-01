@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Veterinarios - Veterinaria AE</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/servicios.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <div>
+                    <h1>Veterinaria AE</h1>
+                    <p class="slogan">Cuidado profesional para tu mascota</p>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar servicios...">
+                <button id="searchBtn" class="btn-search"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-actions" id="userActions">
+                <a href="carrito.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount">0</span>
+                </a>
+                <a href="login.html" class="btn btn-outline">Iniciar Sesión</a>
+                <a href="registro.html" class="btn">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="servicios.html" class="active"><i class="fas fa-stethoscope"></i> Servicios</a></li>
+                <li><a href="productos.html"><i class="fas fa-shopping-bag"></i> Productos</a></li>
+              
+                <li><a href="citas.html"><i class="fas fa-calendar-check"></i> Agendar Cita</a></li>
+                <li><a href="contacto.html"><i class="fas fa-phone"></i> Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="services-hero">
+            <div class="container">
+                <h1>Nuestros Servicios Veterinarios</h1>
+                <p>Ofrecemos atención médica completa y especializada para garantizar la salud y bienestar de tu mascota.</p>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <section class="services-filter">
+            <div class="container">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-category="all">
+                        <i class="fas fa-star"></i> Todos
+                    </button>
+                    <button class="filter-tab" data-category="consulta">
+                        <i class="fas fa-stethoscope"></i> Consultas
+                    </button>
+                    <button class="filter-tab" data-category="prevencion">
+                        <i class="fas fa-shield-alt"></i> Prevención
+                    </button>
+                    <button class="filter-tab" data-category="cirugia">
+                        <i class="fas fa-hospital"></i> Cirugías
+                    </button>
+                    <button class="filter-tab" data-category="estetica">
+                        <i class="fas fa-cut"></i> Estética
+                    </button>
+                    <button class="filter-tab" data-category="emergencia">
+                        <i class="fas fa-ambulance"></i> Emergencias
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid de servicios -->
+        <section class="services-grid">
+            <div class="container">
+                <div class="service-cards" id="serviceCards">
+                    <!-- Servicios cargados dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergencia 24/7 -->
+        <section class="emergency-service">
+            <div class="container">
+                <div class="emergency-contact">
+                    <h2><i class="fas fa-ambulance"></i> EMERGENCIA 24/7</h2>
+                    <p>Servicio de emergencias disponible las 24 horas, los 7 días de la semana</p>
+                    <p class="emergency-phone"><i class="fas fa-phone"></i> (507) 200-0000</p>
+                    <p>No esperes, llámanos inmediatamente en caso de emergencia</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información adicional -->
+        <section class="service-info">
+            <div class="container">
+                <h2 class="section-title">Información Adicional</h2>
+                <div class="hr-separator"></div>
+                
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h3><i class="fas fa-clock"></i> Horarios de Atención</h3>
+                        <table class="schedule-table">
+                            <tr>
+                                <th>Día</th>
+                                <th>Horario</th>
+                            </tr>
+                            <tr>
+                                <td>Lunes - Viernes</td>
+                                <td>8:00 AM - 8:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Sábados</td>
+                                <td>9:00 AM - 6:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Domingos</td>
+                                <td>9:00 AM - 1:00 PM</td>
+                            </tr>
+                            <tr class="emergency">
+                                <td>Emergencias</td>
+                                <td>24/7</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-check-circle"></i> Qué incluye</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Equipo médico especializado</li>
+                            <li><i class="fas fa-check"></i> Instalaciones modernas</li>
+                            <li><i class="fas fa-check"></i> Medicamentos de calidad</li>
+                            <li><i class="fas fa-check"></i> Seguimiento post-tratamiento</li>
+                            <li><i class="fas fa-check"></i> Historia clínica digital</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> Recomendaciones</h3>
+                        <ul>
+                            <li><i class="fas fa-clock"></i> Llegar 10 minutos antes</li>
+                            <li><i class="fas fa-file-medical"></i> Traer historial médico</li>
+                            <li><i class="fas fa-utensils"></i> Ayuno si es necesario</li>
+                            <li><i class="fas fa-dog"></i> Traer correa o transportadora</li>
+                            <li><i class="fas fa-phone"></i> Confirmar cita 24h antes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-paw"></i> Veterinaria AE</h3>
+                    <p>Servicios veterinarios profesionales y de calidad.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contacto Emergencia</h4>
+                    <p><i class="fas fa-phone"></i> (507) 200-0000</p>
+                    <p><i class="fas fa-clock"></i> 24 horas / 7 días</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="index.html">Volver al Inicio</a></li>
+                        <li><a href="citas.html">Agendar Cita</a></li>
+                        <li><a href="contacto.html">Contacto General</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/servicios.js"></script>
+</body>
+</html>

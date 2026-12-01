@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Veterinaria AE</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/registro.css">
+    
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-paw"></i>
+                    <h1>Veterinaria AE</h1>
+                </div>
+                <h2>Crear Cuenta</h2>
+                <p>Regístrate para acceder a todos nuestros servicios</p>
+            </div>
+            
+            <form id="registerForm" class="auth-form">
+                <div id="authMessage" class="auth-message"></div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre"><i class="fas fa-user"></i> Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" required 
+                               placeholder="Tu nombre">
+                        <div class="error-message" id="nombreError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="apellido"><i class="fas fa-user"></i> Apellido</label>
+                        <input type="text" id="apellido" name="apellido" 
+                               placeholder="Tu apellido">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correo"><i class="fas fa-envelope"></i> Correo Electrónico *</label>
+                    <input type="email" id="correo" name="correo" required 
+                           placeholder="tu@email.com">
+                    <div class="error-message" id="correoError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="usuario"><i class="fas fa-user-circle"></i> Nombre de Usuario *</label>
+                    <input type="text" id="usuario" name="usuario" required 
+                           placeholder="Elige un nombre de usuario">
+                    <div class="error-message" id="usuarioError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contrasena"><i class="fas fa-lock"></i> Contraseña *</label>
+                    <input type="password" id="contrasena" name="contrasena" required 
+                           placeholder="Crea una contraseña segura">
+                    <div class="password-strength">
+                        <div class="strength-meter">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">Seguridad de la contraseña</div>
+                    </div>
+                    <div class="error-message" id="contrasenaError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmarContrasena"><i class="fas fa-lock"></i> Confirmar Contraseña *</label>
+                    <input type="password" id="confirmarContrasena" name="confirmarContrasena" required 
+                           placeholder="Repite tu contraseña">
+                    <div class="error-message" id="confirmarContrasenaError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono"><i class="fas fa-phone"></i> Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" 
+                           placeholder="(507) 6000-0000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="direccion"><i class="fas fa-map-marker-alt"></i> Dirección</label>
+                    <textarea id="direccion" name="direccion" rows="3" 
+                              placeholder="Tu dirección completa"></textarea>
+                </div>
+                
+                <div class="terms">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <label for="acceptTerms">
+                        Acepto los <a href="#" id="termsLink">términos y condiciones</a> y la 
+                        <a href="#" id="privacyLink">política de privacidad</a> *
+                    </label>
+                    <div class="error-message" id="termsError"></div>
+                </div>
+                
+                <button type="submit" class="auth-submit">
+                    <i class="fas fa-user-plus"></i> Crear Cuenta
+                </button>
+                
+                <div class="auth-links">
+                    <p>¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a></p>
+                    
+                </div>
+                
+    </div>
+
+    <script src="js/registro.js"></script>
+</body>
+</html>

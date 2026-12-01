@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita | Veterinaria AE</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/citas.css">
+    
+    <!-- Font Awesome -->
+
+    
+    <style>
+        /* Estilos de emergencia */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        .error {
+            color: #dc3545;
+            padding: 10px;
+            background: #f8d7da;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            color: #28a745;
+            padding: 10px;
+            background: #d4edda;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <div>
+                    <h1>Veterinaria AE</h1>
+                    <p class="slogan">Cuidamos lo que más amas</p>
+                </div>
+            </div>
+            
+            <div class="user-actions">
+                <a href="index.html" class="btn btn-outline">Inicio</a>
+                <a href="login.html" class="btn">Iniciar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="servicios.html"><i class="fas fa-stethoscope"></i> Servicios</a></li>
+                <li><a href="productos.html"><i class="fas fa-shopping-bag"></i> Productos</a></li>
+                <li><a href="citas.html" class="active"><i class="fas fa-calendar-check"></i> Citas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="citas-page">
+        <!-- Hero Section -->
+        <section class="citas-hero">
+            <div class="container">
+                <h2>Agenda una Cita</h2>
+                <p>Programa fácilmente la atención veterinaria de tu mascota</p>
+            </div>
+        </section>
+
+        <!-- Formulario de Cita -->
+        <section class="citas-form-section">
+            <div class="container">
+                <div class="login-warning" id="loginWarning" style="display: none;">
+                    <div class="error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Debes iniciar sesión para agendar citas. Los servicios se cargarán de todos modos.</span>
+                    </div>
+                </div>
+
+                <form id="citaForm" class="cita-form">
+                    <!-- Datos de la Mascota -->
+                    <h3><i class="fas fa-paw"></i> Datos de la Mascota</h3>
+                    
+                    <div class="form-group">
+                        <label for="mascota_nombre">Nombre de la mascota *</label>
+                        <input type="text" id="mascota_nombre" name="mascota_nombre" required 
+                               placeholder="Ej: Firulais, Michi, etc.">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mascota_tipo">Tipo *</label>
+                            <select id="mascota_tipo" name="mascota_tipo" required>
+                                <option value="">Seleccione</option>
+                                <option value="Perro">Perro</option>
+                                <option value="Gato">Gato</option>
+                                <option value="Conejo">Conejo</option>
+                                <option value="Ave">Ave</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mascota_edad">Edad (años)</label>
+                            <input type="number" id="mascota_edad" name="mascota_edad" 
+                                   min="0" max="30" placeholder="0">
+                        </div>
+                    </div>
+                    
+                    <!-- Detalles de la Cita -->
+                    <h3><i class="fas fa-stethoscope"></i> Detalles de la Cita</h3>
+                    
+                    <div class="form-group">
+                        <label for="servicios">Servicio *</label>
+                        <select name="id_servicio" id="servicios" required>
+                            <option value="">Cargando servicios...</option>
+                        </select>
+                        <div id="serviciosError" class="error" style="display: none;"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha">Fecha *</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="hora">Hora *</label>
+                            <input type="time" id="hora" name="hora" required min="08:00" max="17:00">
+                            <small>Horario: 8:00 AM - 5:00 PM</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="observaciones">Observaciones (opcional)</label>
+                        <textarea id="observaciones" name="observaciones" rows="4" 
+                                  placeholder="Describa cualquier detalle adicional sobre su mascota o la cita..."></textarea>
+                    </div>
+                    
+                    <!-- Mensajes -->
+                    <div id="successMessage" class="success" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="successText"></span>
+                    </div>
+                    
+                    <div id="errorMessage" class="error" style="display: none;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="errorText"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-large" id="submitBtn">
+                        <i class="fas fa-calendar-plus"></i> Agendar Cita
+                    </button>
+                    
+                    <p class="form-note">* Campos obligatorios</p>
+                </form>
+            </div>
+        </section>
+        
+        <!-- Sección de Citas Agendadas -->
+        <section class="mis-citas-section" id="citasSection" style="display: none;">
+            <div class="container">
+                <h3><i class="fas fa-history"></i> Mis Citas Agendadas</h3>
+                <div id="listaCitas" class="lista-citas">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Cargando citas...
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>Veterinaria AE</h3>
+                <p>Atención profesional y amor para tu mascota.</p>
+            </div>
+            <div>
+                <p><i class="fas fa-phone"></i> (507) 200-0000</p>
+                <p><i class="fas fa-envelope"></i> info@veterinariaae.com</p>
+            </div>
+            <div>
+                <p><i class="fas fa-clock"></i> Horario de Atención:</p>
+                <p>Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+                <p>Sábados: 9:00 AM - 2:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2024 Veterinaria AE | Todos los derechos reservados
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/citas.js"></script>
+</body>
+</html>

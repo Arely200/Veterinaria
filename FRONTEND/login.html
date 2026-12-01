@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Veterinaria AE</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+   
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-paw"></i>
+                    <h1>Veterinaria AE</h1>
+                </div>
+                <h2>Iniciar Sesión</h2>
+                <p>Accede a tu cuenta para gestionar tus citas y compras</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <div id="authMessage" class="auth-message"></div>
+                
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> Usuario o Email</label>
+                    <input type="text" id="username" name="username" required 
+                           placeholder="Ingresa tu usuario o email">
+                    <div class="error-message" id="usernameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Ingresa tu contraseña">
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                
+                <div class="login-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Recordarme</label>
+                    </div>
+                    <a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a>
+                </div>
+                
+                <button type="submit" class="auth-submit">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+               
+                <div class="auth-links">
+                    <p>¿No tienes una cuenta? <a href="registro.html">Regístrate aquí</a></p>
+                    <p><a href="index.html"><i class="fas fa-arrow-left"></i> Volver al inicio</a></p>
+                </div>
+                
+               
+
+    <script src="js/login.js"></script>
+  
+</html>

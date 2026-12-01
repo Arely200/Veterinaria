@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de Productos - Veterinaria AE</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/productos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <div>
+                    <h1>Veterinaria AE</h1>
+                    <p class="slogan">Panel de Administración</p>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar productos...">
+                <button id="searchBtn" class="btn-search"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-actions" id="userActions">
+                <a href="index.html" class="btn btn-outline">
+                    <i class="fas fa-home"></i> Volver al Sitio
+               
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="admin-productos.html" class="active"><i class="fas fa-boxes"></i> Productos</a></li>
+                <li><a href="admin-inventario.html"><i class="fas fa-warehouse"></i> Inventario</a></li>
+                <li><a href="admin-pedidos.html"><i class="fas fa-shopping-cart"></i> Pedidos</a></li>
+                <li><a href="admin-reportes.html"><i class="fas fa-chart-bar"></i> Reportes</a></li>
+                <li><a href="admin-config.html"><i class="fas fa-cog"></i> Configuración</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="admin-hero">
+            <div class="container">
+                <h1><i class="fas fa-boxes"></i> Administración de Productos</h1>
+                <p>Gestiona el catálogo de productos de la veterinaria</p>
+            </div>
+        </section>
+
+        <!-- Panel de acciones -->
+        <section class="admin-actions">
+            <div class="container">
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="addProductBtn">
+                        <i class="fas fa-plus"></i> Nuevo Producto
+                    </button>
+                    <button class="btn btn-success" id="importProductsBtn">
+                        <i class="fas fa-file-import"></i> Importar CSV
+                    </button>
+                    <button class="btn btn-warning" id="exportProductsBtn">
+                        <i class="fas fa-file-export"></i> Exportar CSV
+                    </button>
+                    <button class="btn btn-danger" id="deleteSelectedBtn" style="display: none;">
+                        <i class="fas fa-trash"></i> Eliminar Seleccionados
+                    </button>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-box"></i>
+                        <h3 id="totalProducts">0</h3>
+                        <p>Total Productos</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h3 id="totalValue">$0.00</h3>
+                        <p>Valor Total</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3 id="lowStock">0</h3>
+                        <p>Bajo Stock</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <h3 id="topSellers">0</h3>
+                        <p>Más Vendidos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <section class="admin-filters">
+            <div class="container">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="categoryFilter"><i class="fas fa-filter"></i> Categoría</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="all">Todas las categorías</option>
+                            <option value="alimento">Alimentos</option>
+                            <option value="medicamento">Medicamentos</option>
+                            <option value="accesorio">Accesorios</option>
+                            <option value="juguete">Juguetes</option>
+                            <option value="higiene">Higiene</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="stockFilter"><i class="fas fa-boxes"></i> Stock</label>
+                        <select id="stockFilter" class="filter-select">
+                            <option value="all">Todo el stock</option>
+                            <option value="low">Bajo stock</option>
+                            <option value="out">Sin stock</option>
+                            <option value="high">Alto stock</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="statusFilter"><i class="fas fa-toggle-on"></i> Estado</label>
+                        <select id="statusFilter" class="filter-select">
+                            <option value="all">Todos los estados</option>
+                            <option value="active">Activos</option>
+                            <option value="inactive">Inactivos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sortFilter"><i class="fas fa-sort"></i> Ordenar por</label>
+                        <select id="sortFilter" class="filter-select">
+                            <option value="name_asc">Nombre (A-Z)</option>
+                            <option value="name_desc">Nombre (Z-A)</option>
+                            <option value="price_asc">Precio (Menor a Mayor)</option>
+                            <option value="price_desc">Precio (Mayor a Menor)</option>
+                            <option value="stock_asc">Stock (Menor a Mayor)</option>
+                            <option value="stock_desc">Stock (Mayor a Menor)</option>
+                            <option value="updated_desc">Recientes primero</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de productos -->
+        <section class="products-table">
+            <div class="container">
+                <div class="table-responsive">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th width="30">
+                                    <input type="checkbox" id="selectAll">
+                                </th>
+                                <th width="50">ID</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Stock</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th>Actualizado</th>
+                                <th width="120">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Productos cargados dinámicamente -->
+                            <tr>
+                                <td colspan="9" class="loading-row">
+                                    <div class="loading-spinner">
+                                        <i class="fas fa-spinner fa-spin"></i> Cargando productos...
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="pagination" id="pagination">
+                        <!-- Paginación dinámica -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para agregar/editar producto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Nuevo Producto</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="productName">Nombre del Producto *</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productSku">SKU/Código *</label>
+                            <input type="text" id="productSku" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productCategory">Categoría *</label>
+                            <select id="productCategory" required>
+                                <option value="">Seleccionar categoría</option>
+                                <option value="alimento">Alimentos</option>
+                                <option value="medicamento">Medicamentos</option>
+                                <option value="accesorio">Accesorios</option>
+                                <option value="juguete">Juguetes</option>
+                                <option value="higiene">Higiene</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productPrice">Precio ($) *</label>
+                            <input type="number" id="productPrice" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productStock">Stock *</label>
+                            <input type="number" id="productStock" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productMinStock">Stock Mínimo</label>
+                            <input type="number" id="productMinStock" min="0" value="5">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productBrand">Marca</label>
+                            <input type="text" id="productBrand">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productAnimal">Para</label>
+                            <select id="productAnimal">
+                                <option value="all">Todos</option>
+                                <option value="perro">Perros</option>
+                                <option value="gato">Gatos</option>
+                                <option value="otro">Otros</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Descripción</label>
+                        <textarea id="productDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productImage">URL de la Imagen</label>
+                        <input type="url" id="productImage" placeholder="https://ejemplo.com/imagen.jpg">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="productActive" checked>
+                            <span>Producto activo</span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelProductBtn">Cancelar</button>
+                <button class="btn btn-primary" id="saveProductBtn">
+                    <i class="fas fa-save"></i> Guardar Producto
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Confirmar</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">¿Estás seguro de que quieres realizar esta acción?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelConfirmBtn">Cancelar</button>
+                <button class="btn btn-danger" id="confirmActionBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-paw"></i> Veterinaria AE</h3>
+                    <p>Panel de Administración de Productos</p>
+                    <p class="footer-version">v1.0.0</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Acciones Rápidas</h4>
+                    <ul>
+                        <li><a href="#" id="quickAddProduct"><i class="fas fa-plus"></i> Agregar Producto</a></li>
+                        <li><a href="#" id="quickLowStock"><i class="fas fa-exclamation"></i> Ver Bajo Stock</a></li>
+                        <li><a href="admin-inventario.html"><i class="fas fa-warehouse"></i> Ajustar Inventario</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Soporte</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> Manual PDF</a></li>
+                        <li><a href="#"><i class="fas fa-headset"></i> Contactar Soporte</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="productos.js"></script>
+    <script src="js/auth-check.js"></script>
+</body>
+</html>

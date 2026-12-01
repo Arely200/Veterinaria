@@ -1,0 +1,362 @@
+/* Estilos específicos para la página de gatos */
+.cats-hero {
+    background: linear-gradient(rgba(231, 76, 60, 0.8), rgba(192, 57, 43, 0.8)),
+                url('../images/cats-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.cats-hero h1 {
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente divertida para gatos */
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.cats-intro {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+/* Fondos variados para diferentes secciones (Requisito 9) */
+.cats-food {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    padding: 60px 0;
+}
+
+.cats-toys {
+    background: linear-gradient(135deg, #81ecec, #74b9ff);
+    padding: 60px 0;
+}
+
+.cats-accessories {
+    background: linear-gradient(135deg, #a29bfe, #fd79a8);
+    padding: 60px 0;
+}
+
+/* Títulos con diferentes fuentes (Requisito 9) */
+.section-title.cats {
+    font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+    color: #2d3436;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title.cats-food {
+    font-family: 'Brush Script MT', cursive;
+    color: #d63031;
+}
+
+.section-title.cats-toys {
+    font-family: 'Impact', 'Haettenschweiler', sans-serif;
+    color: #0984e3;
+}
+
+.section-title.cats-accessories {
+    font-family: 'Courier New', monospace;
+    color: #6c5ce7;
+    font-weight: bold;
+}
+
+/* Productos para gatos */
+.cats-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.cat-product {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    position: relative;
+}
+
+.cat-product:hover {
+    transform: translateY(-10px) rotate(1deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.cat-product-header {
+    padding: 20px;
+    text-align: center;
+    background: #f8f9fa;
+}
+
+.cat-product-icon {
+    font-size: 2.5rem;
+    color: #e17055;
+    margin-bottom: 15px;
+}
+
+.cat-product h3 {
+    font-family: 'Verdana', sans-serif;
+    color: #2d3436;
+    margin-bottom: 10px;
+}
+
+.cat-product-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #00b894;
+    margin: 10px 0;
+}
+
+.cat-product-discount {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 50%;
+    font-weight: bold;
+    transform: rotate(15deg);
+}
+
+.cat-product-body {
+    padding: 25px;
+}
+
+.cat-product-features {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.cat-product-features li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cat-product-features li:last-child {
+    border-bottom: none;
+}
+
+.cat-product-features i {
+    color: #00cec9;
+}
+
+.cat-product-footer {
+    padding: 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 15px;
+}
+
+/* Marcas de alimentos */
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.brand-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.brand-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.brand-logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #3498db;
+    background: #f8f9fa;
+    border-radius: 50%;
+}
+
+.brand-name {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.brand-description {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Juguetes interactivos */
+.toys-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.toy-card {
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.toy-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.toy-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.toy-card:hover .toy-image img {
+    transform: scale(1.1);
+}
+
+.toy-info {
+    padding: 25px;
+}
+
+.toy-info h4 {
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #2d3436;
+    margin-bottom: 10px;
+}
+
+.toy-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e17055;
+    margin: 15px 0;
+}
+
+/* Bebederos y comederos */
+.feeder-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.feeder-info {
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.feeder-info h3 {
+    font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.feeder-features {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.feeder-features li {
+    padding: 12px 0;
+    border-bottom: 1px dashed #ddd;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.feeder-features li:last-child {
+    border-bottom: none;
+}
+
+.feeder-features i {
+    color: #00b894;
+    font-size: 1.2rem;
+}
+
+/* Promoción especial para gatos */
+.cat-promo {
+    background: linear-gradient(45deg, #fd79a8, #a29bfe);
+    color: white;
+    padding: 60px 0;
+    margin-top: 60px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.cat-promo::before {
+    content: '🐱';
+    position: absolute;
+    font-size: 10rem;
+    opacity: 0.1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cat-promo-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.cat-promo h2 {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.cat-promo p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    opacity: 0.9;
+}
+
+/* Responsive para gatos */
+@media (max-width: 768px) {
+    .cats-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .cats-products,
+    .brands-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .toys-showcase {
+        flex-direction: column;
+    }
+    
+    .feeder-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .cat-promo h2 {
+        font-size: 2rem;
+    }
+}

@@ -1,0 +1,457 @@
+/* Estilos específicos para la página de perros */
+.dogs-hero {
+    background: linear-gradient(rgba(52, 152, 219, 0.8), rgba(41, 128, 185, 0.8)),
+                url('../images/dogs-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.dogs-hero h1 {
+    font-family: 'Arial Black', 'Arial Bold', sans-serif;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.dogs-intro {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+/* Sección de camas */
+.dogs-beds {
+    background: linear-gradient(135deg, #dfe6e9, #b2bec3);
+    padding: 60px 0;
+}
+
+/* Sección de higiene */
+.dogs-hygiene {
+    background: linear-gradient(135deg, #a3e4d7, #76d7c4);
+    padding: 60px 0;
+}
+
+/* Sección de belleza */
+.dogs-beauty {
+    background: linear-gradient(135deg, #fad7a0, #f8c471);
+    padding: 60px 0;
+}
+
+/* Listas estilizadas (Requisito 10) */
+.styled-lists {
+    margin: 40px 0;
+}
+
+.styled-list {
+    list-style: none;
+    counter-reset: custom-counter;
+}
+
+.styled-list li {
+    counter-increment: custom-counter;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s;
+}
+
+.styled-list li:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.styled-list li::before {
+    content: counter(custom-counter);
+    background: #3498db;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.list-content {
+    flex: 1;
+}
+
+.list-content h4 {
+    color: #2c3e50;
+    margin-bottom: 5px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.list-content p {
+    color: #7f8c8d;
+    margin-bottom: 10px;
+}
+
+.list-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+/* Grid de productos para perros */
+.dogs-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.dog-product {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.dog-product:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.dog-product-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.dog-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.dog-product:hover .dog-product-image img {
+    transform: scale(1.1);
+}
+
+.dog-product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.dog-product-info {
+    padding: 25px;
+}
+
+.dog-product h3 {
+    font-family: 'Verdana', sans-serif;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.dog-product-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.dog-product-specs {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.dog-product-specs li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dog-product-specs li:last-child {
+    border-bottom: none;
+}
+
+.dog-product-price {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #95a5a6;
+    font-size: 1.1rem;
+}
+
+.discount-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.dog-product-footer {
+    padding: 20px 25px;
+    background: #f8f9fa;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 15px;
+}
+
+/* Videos (Requisito 10) */
+.videos-section {
+    padding: 60px 0;
+    background: white;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.video-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-info {
+    padding: 20px;
+}
+
+.video-info h4 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.video-info p {
+    color: #7f8c8d;
+    line-height: 1.6;
+}
+
+/* Comparativa de productos */
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 40px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.comparison-table th {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 20px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.comparison-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.comparison-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.comparison-table tr:hover {
+    background: #e3f2fd;
+}
+
+.comparison-table .feature {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.comparison-table .price {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.comparison-table .check {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.comparison-table .times {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Kit de cuidado */
+.care-kits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.care-kit {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 3px solid #3498db;
+}
+
+.care-kit-header {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.care-kit-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.care-kit-price {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.care-kit-body {
+    padding: 30px;
+}
+
+.care-kit-includes {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.care-kit-includes li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.care-kit-includes li:last-child {
+    border-bottom: none;
+}
+
+.care-kit-includes i {
+    color: #2ecc71;
+    font-size: 1.2rem;
+}
+
+.care-kit-savings {
+    background: #ffeaa7;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #d63031;
+}
+
+/* Promoción para perros */
+.dog-promo {
+    background: linear-gradient(45deg, #3498db, #2ecc71);
+    color: white;
+    padding: 60px 0;
+    margin-top: 60px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.dog-promo::before {
+    content: '🐶';
+    position: absolute;
+    font-size: 10rem;
+    opacity: 0.1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.dog-promo-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.dog-promo h2 {
+    font-family: 'Impact', 'Haettenschweiler', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.dog-promo p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    opacity: 0.9;
+}
+
+/* Responsive para perros */
+@media (max-width: 768px) {
+    .dogs-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .dogs-products,
+    .video-grid,
+    .care-kits {
+        grid-template-columns: 1fr;
+    }
+    
+    .comparison-table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .styled-list li {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .dog-promo h2 {
+        font-size: 2rem;
+    }
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria AE - Cuidando a tus Mascotas</title>
+    <!-- CSS Externo -->
+     <link rel="stylesheet" href="css/citas.css">
+    <link rel="stylesheet" href="css/styles.css">
+   
+  
+    <style>
+        /* Estilos específicos para esta página */
+        .hero-bg {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(52, 152, 219, 0.8)),
+                        url('../images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Animación de texto flotante (Requisito 15) */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Requisito 1) -->
+    <header>
+        <div class="container header-container">
+            <!-- Logo y nombre -->
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <div>
+                    <h1>Veterinaria AE</h1>
+                    <p class="slogan">Amor y cuidado profesional para tu mejor amigo</p>
+                </div>
+            </div>
+            
+            <!-- Buscador (Requisito 11) -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar productos, servicios...">
+                <button id="searchBtn" class="btn-search">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <!-- Menú usuario -->
+            <div class="user-actions" id="userActions">
+                <a href="carrito.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount">0</span>
+                </a>
+                <a href="login.html" class="btn btn-outline">Iniciar Sesión</a>
+                <a href="registro.html" class="btn">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación (Requisito 1) -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="servicios.html"><i class="fas fa-stethoscope"></i> Servicios</a></li>
+                <li><a href="productos.html"><i class="fas fa-shopping-bag"></i> Productos</a></li>
+                
+                <li><a href="citas.html"><i class="fas fa-calendar-check"></i> Agendar Cita</a></li>
+                <li><a href="contacto.html"><i class="fas fa-phone"></i> Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero hero-bg">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="floating">Tu mascota merece lo mejor</h2>
+                    <p>En Veterinaria AE ofrecemos servicios profesionales y productos de calidad para el bienestar de tu compañero</p>
+                    <div class="hero-buttons">
+                        <a href="citas.html" class="btn btn-large">Agendar Cita</a>
+                        <a href="servicios.html" class="btn btn-large btn-outline">Ver Servicios</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Después de la sección del formulario, antes del cierre de main -->
+<section class="mis-citas-section">
+    <div class="container">
+        <h3><i class="fas fa-history"></i> Mis Citas Agendadas</h3>
+        <div id="listaCitas" class="lista-citas">
+            <!-- Las citas se cargarán aquí -->
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Cargando citas...
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+        <!-- Sección de 3 imágenes con borde y fondo (Requisito 3-4-5) -->
+        <section class="image-gallery">
+            <div class="container">
+                <h2 class="section-title">Nuestros Pacientes Felices</h2>
+                <div class="gallery-grid">
+                    <!-- Imagen 1 con efecto flip -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="images/perro junfando.jpg" alt="Perro jugando" class="gallery-img">
+                                <div class="image-overlay">
+                                    <h3>Max</h3>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Max</h3>
+                                <p>Max es un golden retriever de 3 años que viene regularmente para sus controles de salud y vacunas.</p>
+                                <p><strong>Dueño:</strong> Juan Pérez</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Imagen 2 con efecto flip -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="images/luna.jpg" alt="Gato durmiendo" class="gallery-img">
+                                <div class="image-overlay">
+                                    <h3>Luna</h3>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Luna</h3>
+                                <p>Luna es una gata siamesa de 2 años que recibió tratamiento completo de esterilización con nosotros.</p>
+                                <p><strong>Dueña:</strong> María López</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Imagen 3 con efecto flip -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="images/perro corre.jpg" alt="Perro corriendo" class="gallery-img">
+                                <div class="image-overlay">
+                                    <h3>Rocky</h3>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Rocky</h3>
+                                <p>Rocky es un bulldog francés que superó exitosamente su tratamiento dermatológico con nuestro equipo.</p>
+                                <p><strong>Dueño:</strong> Carlos Rodríguez</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información en columnas (Requisito 16) -->
+        <section class="info-columns">
+            <div class="container">
+                <h2 class="section-title">¿Por qué elegir Veterinaria AE?</h2>
+                <div class="hr-separator"></div> <!-- Línea separadora (Requisito 18) -->
+                <div class="columns">
+                    <div class="column">
+                        <i class="fas fa-user-md"></i>
+                        <h3>Equipo Profesional</h3>
+                        <p class="justified-text">Contamos con veterinarios certificados y especializados en diferentes áreas de la medicina animal.</p>
+                    </div>
+                    <div class="column">
+                        <i class="fas fa-clock"></i>
+                        <h3>Emergencias 24/7</h3>
+                        <p class="justified-text">Servicio de emergencias disponible las 24 horas del día, los 7 días de la semana.</p>
+                    </div>
+                    <div class="column">
+                        <i class="fas fa-heart"></i>
+                        <h3>Cuidado Integral</h3>
+                        <p class="justified-text">Desde consultas preventivas hasta tratamientos especializados, cubrimos todas las necesidades.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promoción de ropa para mascotas (Requisito 6) -->
+        <section class="promotion">
+            <div class="container">
+                <div class="promo-banner">
+                    <div class="promo-content">
+                        <h3><i class="fas fa-tag"></i> ¡Gran Oferta!</h3>
+                        <p class="promo-text">20% DE DESCUENTO</p>
+                        <p>en toda la ropa para mascotas</p>
+                        <small>Válido hasta el 30 de Diciembre 2024</small>
+                        <a href="productos.html" class="btn btn-promo">Ver Oferta</a>
+                    </div>
+                    <div class="promo-image">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee" alt="Ropa para mascotas">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Requisito 8) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-paw"></i> Veterinaria AE</h3>
+                    <p>Cuidando a tus mascotas desde 2010 con amor, dedicación y profesionalismo.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle 50, Ciudad de Panamá</p>
+                    <p><i class="fas fa-phone"></i> (507) 200-0000</p>
+                    <p><i class="fas fa-envelope"></i> info@veterinariaae.com</p>
+                    <p><i class="fas fa-clock"></i> Lun-Vie: 8:00 AM - 8:00 PM</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="gatos.html">Para Gatos</a></li>
+                        <li><a href="perros.html">Para Perros</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Nosotros</h4>
+                    <p>Clínica veterinaria comprometida con el bienestar animal y la satisfacción de nuestros clientes.</p>
+                    <a href="contacto.html" class="btn btn-small">Contáctanos</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Veterinaria AE. Todos los derechos reservados.</p>
+                <p>Universidad Tecnológica de Panamá - Práctica HTML-CSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        // JavaScript específico para esta página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Actualizar contador del carrito
+            updateCartCount();
+            
+            // Configurar buscador
+            document.getElementById('searchBtn').addEventListener('click', function() {
+                const query = document.getElementById('searchInput').value;
+                if(query.trim()) {
+                    window.location.href = `productos.html?search=${encodeURIComponent(query)}`;
+                }
+            });
+            
+            // Efecto hover en cards
+            document.querySelectorAll('.flip-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.classList.add('hover');
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.classList.remove('hover');
+                });
+            });
+        });
+        
+        async function updateCartCount() {
+            try {
+                const response = await fetch('/api/cart/count');
+                const data = await response.json();
+                if(data.success) {
+                    document.getElementById('cartCount').textContent = data.count;
+                }
+            } catch (error) {
+                console.log('Error al cargar carrito:', error);
+            }
+        }
+    </script>
+    <script src="js/login.js"></script>
+
+
+    <!-- Antes del cierre del body -->
+<script>
+// Código de depuración
+console.log('=== DEPURACIÓN ===');
+console.log('URL completa para citas:', 'http://localhost:3000/api/appointments');
+
+// Probar la conexión
+fetch('http://localhost:3000/servicios')
+    .then(r => console.log('Servicios status:', r.status))
+    .catch(err => console.error('Error servicios:', err));
+
+// Verificar si el usuario está logueado
+fetch('http://localhost:3000/api/auth/check', { credentials: 'include' })
+    .then(r => r.json())
+    .then(data => console.log('Estado autenticación:', data))
+    .catch(err => console.error('Error auth:', err));
+</script>
+
+</body>
+</html> 

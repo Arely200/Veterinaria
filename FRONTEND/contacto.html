@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Veterinaria AE</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/contacto.css">
+   
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <div>
+                    <h1>Veterinaria AE</h1>
+                    <p class="slogan">Cuidamos lo que más amas</p>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar...">
+                <button id="searchBtn" class="btn-search"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-actions" id="userActions">
+                <a href="carrito.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount">0</span>
+                </a>
+                <div id="authButtons">
+                    <a href="login.html" class="btn btn-outline">Iniciar Sesión</a>
+                    <a href="registro.html" class="btn">Registrarse</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="servicios.html"><i class="fas fa-stethoscope"></i> Servicios</a></li>
+                <li><a href="productos.html"><i class="fas fa-shopping-bag"></i> Productos</a></li>
+                <li><a href="citas.html"><i class="fas fa-calendar-check"></i> Citas</a></li>
+                <li><a href="contacto.html" class="active"><i class="fas fa-phone"></i> Contacto</a></li>
+                <li><a href="nosotros.html"><i class="fas fa-info-circle"></i> Nosotros</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="contact-hero">
+            <div class="container">
+                <h1><i class="fas fa-headset"></i> Contáctanos</h1>
+                <p>Estamos aquí para ayudarte y atender a tu mascota</p>
+            </div>
+        </section>
+
+        <!-- Información de contacto -->
+        <section class="contact-info">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Teléfono</h3>
+                        <p><strong>Consultas:</strong> (507) 200-0000</p>
+                        <p><strong>Emergencias 24/7:</strong> (507) 200-0001</p>
+                        <a href="tel:+5072000000" class="info-link">
+                            <i class="fas fa-phone"></i> Llamar ahora
+                        </a>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p><strong>Consultas:</strong> info@veterinariaae.com</p>
+                        <p><strong>Soporte:</strong> soporte@veterinariaae.com</p>
+                        <a href="mailto:info@veterinariaae.com" class="info-link">
+                            <i class="fas fa-paper-plane"></i> Enviar email
+                        </a>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Horario</h3>
+                        <p><strong>Lunes a Viernes:</strong> 8:00 AM - 8:00 PM</p>
+                        <p><strong>Sábados:</strong> 9:00 AM - 6:00 PM</p>
+                        <p><strong>Domingos:</strong> 9:00 AM - 1:00 PM</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Dirección</h3>
+                        <p>Calle Principal #123</p>
+                        <p>Ciudad de Panamá, Panamá</p>
+                        <a href="#map" class="info-link">
+                            <i class="fas fa-directions"></i> Cómo llegar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+      
+                    <!-- Formulario de contacto -->
+                    <div class="form-container">
+                        <h2><i class="fas fa-comment-dots"></i> Envíanos un mensaje</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="nombre"><i class="fas fa-user"></i> Nombre completo *</label>
+                                <input type="text" id="nombre" name="nombre" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Correo electrónico *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="telefono"><i class="fas fa-phone"></i> Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="mascota"><i class="fas fa-paw"></i> Nombre de tu mascota</label>
+                                <input type="text" id="mascota" name="mascota">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="asunto"><i class="fas fa-tag"></i> Asunto *</label>
+                                <select id="asunto" name="asunto" required>
+                                    <option value="">Seleccionar asunto</option>
+                                    <option value="consulta">Consulta general</option>
+                                    <option value="cita">Solicitud de cita</option>
+                                    <option value="emergencia">Emergencia</option>
+                                    <option value="producto">Consulta sobre productos</option>
+                                    <option value="servicio">Información de servicios</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="mensaje"><i class="fas fa-edit"></i> Mensaje *</label>
+                                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="newsletter" name="newsletter">
+                                    <span>Deseo recibir noticias y promociones por correo</span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    <i class="fas fa-paper-plane"></i> Enviar mensaje
+                                </button>
+                                <button type="reset" class="btn btn-outline">
+                                    <i class="fas fa-redo"></i> Limpiar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section">
+            <div class="container">
+                <h2><i class="fas fa-question-circle"></i> Preguntas frecuentes</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3><i class="fas fa-ambulance"></i> ¿Atienden emergencias?</h3>
+                        <p>Sí, tenemos servicio de emergencias 24 horas, los 7 días de la semana. Llama al (507) 200-0001.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3><i class="fas fa-calendar"></i> ¿Necesito cita previa?</h3>
+                        <p>Para consultas generales recomendamos cita previa. Para emergencias, puedes venir directamente.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3><i class="fas fa-car"></i> ¿Tienen estacionamiento?</h3>
+                        <p>Sí, contamos con estacionamiento gratuito para nuestros clientes.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3><i class="fas fa-credit-card"></i> ¿Aceptan pagos con tarjeta?</h3>
+                        <p>Aceptamos todas las tarjetas de crédito y débito principales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipo veterinario -->
+        <section class="team-section">
+            <div class="container">
+                <h2><i class="fas fa-user-md"></i> Nuestro Equipo</h2>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Dr. Juan Pérez</h3>
+                        <p class="team-specialty">Cirujano Veterinario</p>
+                        <p class="team-experience">15 años de experiencia</p>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Dra. María González</h3>
+                        <p class="team-specialty">Dermatóloga Veterinaria</p>
+                        <p class="team-experience">10 años de experiencia</p>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Dr. Carlos Rodríguez</h3>
+                        <p class="team-specialty">Cardiólogo Veterinario</p>
+                        <p class="team-experience">12 años de experiencia</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notificaciones -->
+        <div class="notification" id="successNotification">
+            <i class="fas fa-check-circle"></i>
+            <span id="successMessage">¡Mensaje enviado exitosamente!</span>
+        </div>
+        
+        <div class="notification error" id="errorNotification">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorMessage">Error al enviar el mensaje</span>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-paw"></i> Veterinaria AE</h3>
+                    <p>Cuidado profesional para tu mascota. Amor y atención las 24 horas.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contacto Rápido</h4>
+                    <p><i class="fas fa-phone"></i> (507) 200-0000</p>
+                    <p><i class="fas fa-envelope"></i> info@veterinariaae.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Principal #123, Ciudad de Panamá</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="citas.html">Agendar Cita</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Horario de Atención</h4>
+                    <p>Lunes a Viernes: 8AM - 8PM</p>
+                    <p>Sábados: 9AM - 6PM</p>
+                    <p>Emergencias: 24/7</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Veterinaria AE. Todos los derechos reservados.</p>
+                <p><a href="privacidad.html">Política de Privacidad</a> | <a href="terminos.html">Términos de Servicio</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/contacto.js"></script>
+    <script src="js/auth-check.js"></script>
+</body>
+</html>
